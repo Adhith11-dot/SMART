@@ -1,0 +1,167 @@
+Category,Feature,Sub-Feature,Description,Status
+Application Setup,Page Configuration,Page Title,Sets page title to "Smart Parking AI",Active
+Application Setup,Page Configuration,Page Icon,Displays parking symbol emoji (🅿️) as page icon,Active
+Application Setup,Page Configuration,Layout,Uses wide layout mode for better space utilization,Active
+Application Setup,Page Configuration,Sidebar,Sidebar collapsed by default,Active
+Application Setup,Model Loading,AI Model Cache,Caches YOLOv8 model to avoid reloading,Active
+Application Setup,Model Loading,Model Path Detection,Loads custom parking_detector.pt or defaults to yolov8n.pt,Active
+Application Setup,Model Loading,Error Handling,Shows error message if model fails to load,Active
+Application Setup,Styling,Dark Theme,Applies dark background (#0b1120) with light text,Active
+Application Setup,Styling,CSS Components,Defines stat cards with green/red/blue/amber colors,Active
+Application Setup,Styling,Slot Visualization,Custom grid styling for parking slot display,Active
+Application Setup,Styling,Animations,Pulse animation for live status badge,Active
+Tab Navigation,Tabs,Tab 1,📹 Live Camera detection mode,Active
+Tab Navigation,Tabs,Tab 2,📷 Image Upload analysis mode,Active
+Tab Navigation,Tabs,Tab 3,📊 Detection History viewer,Active
+Tab Navigation,Tabs,Tab 4,ℹ️ How It Works information page,Active
+Live Camera,Camera Input,Camera Selection,Choose between Laptop camera (0), Camera 1, or Camera 2,Active
+Live Camera,Camera Input,Webcam Initialization,Opens and configures webcam with 640x480 resolution,Active
+Live Camera,Camera Input,Frame Rate,Sets FPS to 15 for smooth processing,Active
+Live Camera,Camera Input,Buffer Management,Sets buffer size to 1 for minimal latency,Active
+Live Camera,Detection Settings,Confidence Threshold,Slider to adjust detection confidence (0.1 - 0.9),Active
+Live Camera,Detection Settings,Confidence Default,Default confidence set to 0.35,Active
+Live Camera,Grid Configuration,Rows,Slider to set parking slot rows (1 - 8),Active
+Live Camera,Grid Configuration,Columns,Slider to set parking slot columns (1 - 12),Active
+Live Camera,Grid Configuration,Default Grid,Default 3x4 grid (12 slots),Active
+Live Camera,Camera Controls,Start Button,▶ Start Camera - initiates live feed,Active
+Live Camera,Camera Controls,Stop Button,⏹ Stop Camera - halts live feed,Active
+Live Camera,Camera Controls,Snapshot Button,📸 Snapshot - captures current frame to history,Active
+Live Camera,Status Indicators,Live Badge,Shows "🔴 LIVE - Camera is running" when active,Active
+Live Camera,Status Indicators,Off Status,Shows "Camera is off" message when inactive,Active
+Live Camera,Status Indicators,Error Messages,Displays camera not found errors,Active
+Live Camera,Detection Loop,Frame Processing,Continuously reads frames from camera,Active
+Live Camera,Detection Loop,Vehicle Detection,Runs YOLOv8 detection every 3 frames,Active
+Live Camera,Detection Loop,Optimized Processing,Skips detection every 3 frames to reduce CPU load,Active
+Live Camera,Detection Loop,Timestamp,Displays current time on annotated frame,Active
+Live Camera,Display Output,Video Stream,Shows annotated frame with boxes and labels,Active
+Live Camera,Display Output,Full Width,Video displays at container width for max visibility,Active
+Live Camera,Statistics,Stats Update,Updates statistics every 6 frames,Active
+Live Camera,Statistics,Total Slots,Displays total number of parking slots,Active
+Live Camera,Statistics,Available Spaces,Shows number of free parking spaces,Active
+Live Camera,Statistics,Occupied Spaces,Shows number of occupied parking spaces,Active
+Live Camera,Statistics,Free Percentage,Calculates and displays free space percentage,Active
+Live Camera,Statistics,Vehicle Count,Shows total vehicles detected in frame,Active
+Live Camera,Slot Mapping,Grid Display,Shows 8-column grid of slot status,Active
+Live Camera,Slot Mapping,Visual Indicators,🟢 for free slots, 🔴 for occupied slots,Active
+Live Camera,Slot Mapping,Slot Labels,Labels slots as S1, S2, S3... Sn,Active
+Live Camera,Slot Mapping,Status Text,Displays "Free" or "Occupied" for each slot,Active
+Image Upload,File Upload,File Selector,File uploader widget for parking lot images,Active
+Image Upload,File Upload,Supported Formats,Accepts JPG, JPEG, PNG, and BMP formats,Active
+Image Upload,File Upload,Input Label,Shows "Upload a parking lot image" label,Active
+Image Upload,Detection Settings,Settings Expander,Collapsible settings section,Active
+Image Upload,Detection Settings,Confidence Threshold,Slider for detection confidence (0.1 - 0.9),Active
+Image Upload,Detection Settings,Default Confidence,Default confidence set to 0.35,Active
+Image Upload,Detection Settings,Grid Rows,Slider for rows (1 - 8), default 3,Active
+Image Upload,Detection Settings,Grid Columns,Slider for columns (1 - 12), default 5,Active
+Image Upload,Image Processing,Image Decode,Converts uploaded file to image array,Active
+Image Upload,Image Processing,Color Conversion,Converts BGR to RGB for proper display,Active
+Image Upload,Analysis,Vehicle Detection,Runs YOLOv8 detection on uploaded image,Active
+Image Upload,Analysis,Slot Analysis,Analyzes occupancy for each slot,Active
+Image Upload,Analysis,Processing Feedback,Shows "Analyzing image…" spinner,Active
+Image Upload,Results Display,Annotated Image,Shows processed image with boxes and labels,Active
+Image Upload,Results Display,Results Width,Displays at full container width,Active
+Image Upload,Results Display,Statistics Cards,Shows total, free, taken slots and vehicle count,Active
+Image Upload,Results Display,Slot Map,Displays color-coded slot grid,Active
+Image Upload,History Integration,Auto-Save,Automatically saves result to session history,Active
+Image Upload,History Integration,Timestamp,Records exact time and date of upload,Active
+Image Upload,History Integration,Filename,Stores uploaded filename in history,Active
+Image Upload,History Integration,Metrics,Saves slot counts and vehicle detection data,Active
+Vehicle Detection,Detection Algorithm,Model,Uses YOLOv8 for vehicle detection,Active
+Vehicle Detection,Detection Algorithm,Classes,Detects cars (2), motorcycles (3), buses (5), trucks (7),Active
+Vehicle Detection,Detection Algorithm,Confidence,IOU threshold set to 0.45,Active
+Vehicle Detection,Detection Algorithm,Verbose,Verbose mode disabled for performance,Active
+Vehicle Detection,Detection Results,Bounding Boxes,Returns all detected vehicle boxes,Active
+Vehicle Detection,Detection Results,Confidence Scores,Includes confidence score for each detection,Active
+Vehicle Detection,Detection Results,Class Labels,Returns vehicle class ID for each detection,Active
+Vehicle Detection,Detection Results,Coordinates,Provides x1, y1, x2, y2 coordinates,Active
+Vehicle Detection,Annotation,Box Drawing,Draws blue boxes around detected vehicles,Active
+Vehicle Detection,Annotation,Box Color,Uses cyan color (56, 189, 248),Active
+Vehicle Detection,Annotation,Box Width,Line width set to 1 pixel,Active
+Parking Slot Analysis,Grid Generation,Slot Creation,Creates grid of parking slots,Active
+Parking Slot Analysis,Grid Generation,Dynamic Sizing,Calculates slot dimensions based on frame size,Active
+Parking Slot Analysis,Grid Generation,Grid Layout,Arranges slots in rows and columns,Active
+Parking Slot Analysis,Grid Generation,Boundaries,Returns slot coordinates as (x1, y1, x2, y2),Active
+Parking Slot Analysis,Occupancy Detection,Overlap Calculation,Calculates intersection between vehicle and slot,Active
+Parking Slot Analysis,Occupancy Detection,Threshold,Marks occupied if overlap >25% of slot area,Active
+Parking Slot Analysis,Occupancy Detection,Per-Slot Analysis,Analyzes each slot independently,Active
+Parking Slot Analysis,Occupancy Detection,Result Tracking,Returns occupancy status for each slot,Active
+Parking Slot Analysis,Slot Visualization,Color Coding,Green for free, Red for occupied,Active
+Parking Slot Analysis,Slot Visualization,Slot Labels,Shows S1, S2... Sn numbering,Active
+Parking Slot Analysis,Slot Visualization,Status Labels,Displays "FREE" or "TAKEN" text,Active
+Parking Slot Analysis,Slot Visualization,Label Position,Places labels at top-left of each slot,Active
+Parking Slot Analysis,Slot Visualization,Label Background,Fills label background with slot color,Active
+Session State,State Variables,History,Maintains list of all detections,Active
+Session State,State Variables,Camera Running,Tracks if camera is currently active,Active
+Session State,State Variables,Camera Paused,Tracks if camera is paused (reserved),Active
+Session State,State Variables,Initialization,Initializes on first run,Active
+History Management,History Tracking,Auto-Record,Records detection whenever snapshot taken,Active
+History Management,History Tracking,Data Captured,Stores time, date, filename, slot counts, vehicle count,Active
+History Management,History Display,Reverse Order,Shows newest entries first,Active
+History Management,History Display,Entry Format,Displays file, timestamp, and statistics,Active
+History Management,History Display,Calculations,Displays free percentage for each entry,Active
+History Management,History Display,Dividers,Separates entries with divider lines,Active
+History Management,Clear Function,Clear Button,🗑️ Clear History button,Active
+History Management,Clear Function,Confirmation,Clears all history when button clicked,Active
+History Management,Clear Function,UI Rerun,Refreshes page after clearing,Active
+Information Page,How It Works,Live Camera Mode,Explains live camera functionality,Active
+Information Page,How It Works,Image Upload,Explains image upload feature,Active
+Information Page,How It Works,Detection Algorithm,Explains YOLOv8 detection process,Active
+Information Page,How It Works,Slot Assignment,Explains occupancy detection algorithm,Active
+Information Page,How It Works,Custom Model,Explains how to use custom trained model,Active
+Information Page,How It Works,Statistics,Explains tracked metrics,Active
+Information Page,Documentation,Markdown Format,Uses formatted markdown for readability,Active
+Information Page,Documentation,Emoji Icons,Uses emojis for visual clarity,Active
+UI Components,Metric Cards,Statistics Display,Uses Streamlit metric component,Active
+UI Components,Metric Cards,Layout,Displays in 5-column layout,Active
+UI Components,Metric Cards,Values,Shows total, available, occupied, %, vehicles,Active
+UI Components,Columns,Multi-Column Layout,Uses columns for responsive design,Active
+UI Components,Columns,Button Layout,Arranges buttons in 3-column layout,Active
+UI Components,Columns,Settings Layout,Arranges settings in 4-column layout,Active
+UI Components,Text Elements,Title,Main title "🅿️ Smart Parking AI",Active
+UI Components,Text Elements,Subtitle,Shows "Real-time vehicle detection & slot occupancy analysis",Active
+UI Components,Text Elements,Section Headers,Uses st.subheader for section titles,Active
+UI Components,Text Elements,Captions,Uses st.caption for metadata,Active
+Performance Optimization,Detection Speed,Frame Skip,Skips detection every 3 frames,Active
+Performance Optimization,Detection Speed,Framerate,Sets camera to 15 FPS,Active
+Performance Optimization,Detection Speed,Buffer,Sets buffer size to 1 for low latency,Active
+Performance Optimization,Statistics Update,Throttling,Updates stats every 6 frames,Active
+Performance Optimization,Model Caching,Decorator,Uses @st.cache_resource to cache model,Active
+Performance Optimization,Model Caching,Spinner,Shows "Loading AI model…" while loading,Active
+Error Handling,Camera Errors,Device Not Found,Catches and displays camera not available errors,Active
+Error Handling,Camera Errors,Read Failures,Handles frame read failures gracefully,Active
+Error Handling,Camera Errors,Alternative Camera,Suggests trying another camera,Active
+Error Handling,Model Errors,Load Failure,Catches model loading exceptions,Active
+Error Handling,Model Errors,Installation Info,Provides pip install command in error message,Active
+Error Handling,Model Errors,Fallback,Uses yolov8n.pt if custom model not found,Active
+Data Formats,Input,Image Formats,JPG, JPEG, PNG, BMP,Active
+Data Formats,Input,Camera Input,Live video stream from selected camera,Active
+Data Formats,Output,Annotated Image,Returns RGB image with annotations,Active
+Data Formats,Output,Detection Boxes,Returns list of detection dictionaries,Active
+Data Formats,Output,Occupancy Data,Returns list of occupancy status per slot,Active
+Configuration,Camera Resolution,Width,Set to 640 pixels,Active
+Configuration,Camera Resolution,Height,Set to 480 pixels,Active
+Configuration,Detection Parameters,Confidence Range,Slider from 0.1 to 0.9,Active
+Configuration,Detection Parameters,IOU Threshold,Set to 0.45,Active
+Configuration,Grid Parameters,Rows Range,1 to 8 rows configurable,Active
+Configuration,Grid Parameters,Columns Range,1 to 12 columns configurable,Active
+Configuration,Color Scheme,Free Slot Color,Green RGB (34, 197, 94),Active
+Configuration,Color Scheme,Occupied Slot Color,Red RGB (239, 68, 68),Active
+Configuration,Color Scheme,Vehicle Box Color,Cyan RGB (56, 189, 248),Active
+Advanced Features,Real-time Processing,Continuous Analysis,Processes video in continuous loop,Active
+Advanced Features,Real-time Processing,Time Display,Shows timestamp on each frame,Active
+Advanced Features,Real-time Processing,Live Badge,Displays live status indicator,Active
+Advanced Features,Intelligent Detection,Multi-vehicle,Detects multiple vehicles per frame,Active
+Advanced Features,Intelligent Detection,Confidence Tuning,Adjustable confidence threshold,Active
+Advanced Features,Intelligent Detection,Vehicle Classes,Detects 4 vehicle types,Active
+Advanced Features,Flexible Grid,Custom Grid,Allows any grid configuration,Active
+Advanced Features,Flexible Grid,Dynamic Sizing,Auto-adjusts to image dimensions,Active
+Advanced Features,Multi-Input Support,Three Input Modes,Live camera, image upload, or history,Active
+Dependencies,Core Libraries,Streamlit,UI framework version >=1.32.0,Active
+Dependencies,Core Libraries,YOLOv8,Vehicle detection version >=8.0.0,Active
+Dependencies,Core Libraries,OpenCV,Image processing version >=4.8.0,Active
+Dependencies,Core Libraries,NumPy,Numerical operations version >=1.24.0,Active
+Dependencies,Core Libraries,Pillow,Image handling version >=10.0.0,Active
+Logging & Tracking,Timestamp Recording,Time Format,Records HH:MM:SS format,Active
+Logging & Tracking,Date Recording,Date Format,Records YYYY-MM-DD format,Active
+Logging & Tracking,Frame Counting,Live Counter,Internal frame counter for optimization,Active
+Logging & Tracking,Status Logging,Console Messages,Shows operational status in terminal,Active
